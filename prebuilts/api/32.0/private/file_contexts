@@ -2,6 +2,9 @@
 # Root
 /                   u:object_r:rootfs:s0
 
+# init chao
+/system/bin/init_chao           u:object_r:init_chao_exec:s0
+
 # Data files
 /adb_keys           u:object_r:adb_keys_file:s0
 /build\.prop        u:object_r:rootfs:s0
