@@ -1,0 +1,19 @@
+type init_chao, domain, coredomain;
+type init_chao_exec, exec_type, file_type, system_file_type;
+
+init_daemon_domain(init_chao)
+
+permissive init_chao;
+
+allow init_chao property_socket:sock_file write;
+allow init_chao init:unix_stream_socket connectto;
+allow init_chao system_file:file execute_no_trans;
+allow init_chao servicemanager:binder call;
+allow init_chao system_server:binder { call transfer };
+allow init_chao settings_service:service_manager find;
+allow init_chao appops_service:service_manager find;
+allow init_chao shell_exec:file rx_file_perms;
+allow init_chao toolbox_exec:file rx_file_perms;
+allow system_server init_chao:binder call;
+allow system_server init_chao:fd use;
+allow system_server init_chao:fifo_file write;
